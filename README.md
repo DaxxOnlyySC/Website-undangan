@@ -4,7 +4,7 @@ Halaman undangan satu layar penuh untuk konser **“Mari, Bersukacitalah!”** �
 
 ## Jalanin di lokal
 
-Butuh Node.js 20 atau lebih baru.
+Butuh Node.js 22 (lihat `.nvmrc`).
 
 ```powershell
 npm run dev
@@ -49,7 +49,8 @@ GitHub tidak menerima spasi di nama repo, jadi namanya ditulis `Website-undangan
 3. Build command: `npm run build`
 4. Build output directory: `dist`
 5. Framework preset: `None`
-6. Klik **Save and Deploy**.
+6. Environment variable (kalau build image-nya masih pakai Node lama): `NODE_VERSION=22`
+7. Klik **Save and Deploy**.
 
 ### 4. Bind KV
 
