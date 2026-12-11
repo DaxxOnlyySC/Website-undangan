@@ -1096,7 +1096,8 @@ ol {
   border-left: 1px solid rgba(217, 179, 112, 0.16);
 }
 
-.band__member:nth-last-child(-n + 2) {
+.band__member:last-child {
+  grid-column: 1 / -1;
   border-bottom: 0;
 }
 
@@ -2360,6 +2361,10 @@ body.is-locked {
 
 .band__list .band__member:nth-child(6) {
   transition-delay: 0.25s;
+}
+
+.band__list .band__member:nth-child(7) {
+  transition-delay: 0.3s;
 }
 
 .thanks__group:nth-child(2) {

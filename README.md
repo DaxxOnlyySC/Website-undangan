@@ -99,7 +99,7 @@ Semua gambar dipakai apa adanya. Jangan resize, crop, atau timpa file-nya kecual
 3. Kartu detail — tanggal 20 Desember 2026 + kartu UID **320454366**
 4. Pendaftaran UID + tombol **Lihat orang yang daftar konser**
 5. Rundown
-6. Band members — 6 pemain dan posisinya
+6. Band members — 7 pemain dan posisinya
 7. Map Graha Unesa + lightbox
 8. Poster utama & aturan dasar + lightbox
 9. Penutup dan tombol salin info
