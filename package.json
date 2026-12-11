@@ -1,0 +1,13 @@
+{
+  "name": "website-undangan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Undangan Konser HUT Ke-10 Mini World CREATA",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "node scripts/build.mjs",
+    "preview": "npx wrangler pages dev dist --kv REGISTRATIONS",
+    "deploy": "npx wrangler pages deploy dist --project-name website-undangan"
+  }
+}
