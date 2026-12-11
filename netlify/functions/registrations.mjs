@@ -1,4 +1,9 @@
-const KV_KEY = "registrations";
+// Daftar peserta konser. Datanya dibaca dari Netlify Blobs.
+
+import { getStore } from "@netlify/blobs";
+
+const STORE_NAME = "registrations";
+const STORE_KEY = "entries";
 
 function json(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
@@ -35,20 +40,14 @@ function cleanStoredEntry(value) {
   };
 }
 
-export async function onRequest({ request, env }) {
+export default async function handler(request) {
   if (request.method !== "GET") {
     return json({ error: "Pakai GET." }, 405);
   }
 
-  if (!env.REGISTRATIONS) {
-    return json(
-      { error: "Daftar pendaftar belum disiapkan. Hubungi panitia." },
-      500
-    );
-  }
-
   try {
-    const stored = await env.REGISTRATIONS.get(KV_KEY, { type: "json" });
+    const store = getStore({ name: STORE_NAME, consistency: "strong" });
+    const stored = await store.get(STORE_KEY, { type: "json" });
     const entries = (Array.isArray(stored) ? stored : [])
       .map(cleanStoredEntry)
       .filter(Boolean)
@@ -66,3 +65,7 @@ export async function onRequest({ request, env }) {
     );
   }
 }
+
+export const config = {
+  path: "/api/registrations",
+};

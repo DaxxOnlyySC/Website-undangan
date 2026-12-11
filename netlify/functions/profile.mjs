@@ -1,3 +1,6 @@
+// Proxy profil Mini World untuk Netlify Function.
+// Dipanggil halaman lewat /api/profile?uid=...
+
 const API = "https://checkprofile.xeon-eb0.workers.dev/";
 
 function json(payload, status = 200) {
@@ -15,7 +18,7 @@ function normalizeUid(value) {
   return /^\d{5,12}$/.test(uid) ? uid : "";
 }
 
-export async function onRequest({ request }) {
+export default async function handler(request) {
   if (request.method !== "GET") {
     return json({ error: "Pakai GET." }, 405);
   }
@@ -47,3 +50,7 @@ export async function onRequest({ request }) {
     return json({ error: "Lagi engga bisa nyambung ke Mini World." }, 502);
   }
 }
+
+export const config = {
+  path: "/api/profile",
+};

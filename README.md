@@ -26,9 +26,9 @@ Kalau cuma mau lihat halaman tanpa popup profil dan tanpa pendaftaran, file stat
 python -m http.server 8765
 ```
 
-## Deploy ke Cloudflare Pages
+## Deploy ke Netlify
 
-Versi Cloudflare memakai `dist/` untuk file statis dan `functions/api/` untuk API. Data pendaftaran disimpan di KV, bukan di `data/registrations.json`.
+Versi Netlify memakai `dist/` untuk file statis, `netlify/functions/` untuk API, dan Netlify Blobs untuk menyimpan pendaftaran. Engga perlu bikin database atau nyambungin layanan lain.
 
 ### 1. Siapkan repo GitHub
 
@@ -36,58 +36,58 @@ Repo: `https://github.com/DaxxOnlyySC/Website-undangan`
 
 GitHub tidak menerima spasi di nama repo, jadi namanya ditulis `Website-undangan`.
 
-### 2. Buat KV namespace
+### 2. Hubungkan repo di Netlify
 
-1. Buka Cloudflare dashboard → **Storage & Databases** → **KV**.
-2. Klik **Create namespace**.
-3. Nama: `website-undangan-registrations`.
+1. Buka Netlify dashboard → **Add new site** → **Import an existing project**.
+2. Pilih **GitHub**, lalu repo `Website-undangan`.
+3. Branch: `main`.
+4. Build command: `npm run build`
+5. Publish directory: `dist`
+6. Klik **Deploy site**.
 
-### 3. Buat project Pages
+`netlify.toml` sudah ngatur build command, publish directory, dan functions directory. Jadi kalau Netlify baca file itu, setting-nya otomatis sama.
 
-1. Buka **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Pilih repo `Website-undangan`.
-3. Build command: `npm run build`
-4. Build output directory: `dist`
-5. Framework preset: `None`
-6. Environment variable (kalau build image-nya masih pakai Node lama): `NODE_VERSION=22`
-7. Klik **Save and Deploy**.
+Kalau site-nya sebelumnya dibuat lewat drag-and-drop, buka **Site configuration** → **Build & deploy** → **Link repository**, lalu pilih repo yang sama. Setelah itu setiap push ke `main` otomatis deploy ulang.
 
-### 4. Bind KV
+### 3. Selesai
 
-1. Buka project Pages → **Settings** → **Bindings**.
-2. Klik **Add** → **KV namespace**.
-3. Variable name: `REGISTRATIONS`
-4. Pilih namespace `website-undangan-registrations`.
-5. Simpan, lalu klik **Retry deployment** (atau push commit baru).
+Setelah deploy sukses, halaman bisa dibuka di domain Netlify kamu. API-nya otomatis aktif di:
 
-Setelah itu halaman bisa dibuka di `https://website-undangan.pages.dev`.
+```text
+/api/profile
+/api/register
+/api/registrations
+```
+
+Data pendaftaran disimpan di Netlify Blobs, store `registrations`, key `entries`, dengan strong consistency. Bisa dilihat lewat **Data & Storage** → **Blobs** di dashboard Netlify.
 
 ### Deploy lewat CLI (opsional)
 
 ```powershell
-npx wrangler login
-npm run build
-npx wrangler pages deploy dist --project-name website-undangan
+npx netlify-cli login
+npx netlify-cli link
+npm run deploy
 ```
 
-Binding KV tetap ditambahkan dari dashboard project.
+`npm run deploy` menjalankan build lalu deploy ke production, termasuk functions-nya.
 
 ## Struktur
 
 ```text
-index.html                    isi undangan
-style.css                     tampilan, emas gelap, responsif
-script.js                     animasi, salin info, lightbox, profil host, pendaftaran
-server.js                     server lokal + API profil + API pendaftaran
-functions/api/profile.js      proxy profil untuk Cloudflare Pages
-functions/api/register.js     pendaftaran UID untuk Cloudflare Pages
-functions/api/registrations.js daftar peserta untuk Cloudflare Pages
-scripts/build.mjs             nyalin file statis ke dist/ buat deploy
-data/registrations.json       data lokal, dibuat otomatis, tidak ikut Git
-assets/hall.jpg               background hero — foto aula dari kamu, tidak diubah
-assets/map-showcase.png       map Graha Unesa dari kamu, tidak diubah
-assets/poster-main.jpg        poster utama dari kamu, tidak diubah
-assets/poster-rules.jpg       poster aturan dasar dari kamu, tidak diubah
+index.html                      isi undangan
+style.css                       tampilan, emas gelap, responsif
+script.js                       animasi, salin info, lightbox, profil host, pendaftaran
+server.js                       server lokal + API profil + API pendaftaran
+netlify/functions/profile.mjs   proxy profil untuk Netlify
+netlify/functions/register.mjs  pendaftaran UID untuk Netlify
+netlify/functions/registrations.mjs daftar peserta untuk Netlify
+netlify.toml                    konfigurasi build, publish, dan functions
+scripts/build.mjs               nyalin file statis ke dist/ buat deploy
+data/registrations.json         data lokal, dibuat otomatis, tidak ikut Git
+assets/hall.jpg                 background hero — foto aula dari kamu, tidak diubah
+assets/map-showcase.png         map Graha Unesa dari kamu, tidak diubah
+assets/poster-main.jpg          poster utama dari kamu, tidak diubah
+assets/poster-rules.jpg         poster aturan dasar dari kamu, tidak diubah
 ```
 
 Semua gambar dipakai apa adanya. Jangan resize, crop, atau timpa file-nya kecuali diminta.
@@ -113,10 +113,10 @@ Pengunjung isi UID Mini World (5–12 digit). Server ngecek UID itu ke API profi
 - `GET /api/registrations` untuk daftar pendaftar
 - Satu UID cuma punya satu baris. Kalau daftar ulang, data lama diperbarui dan `registeredAt` tetap.
 - Daftar diurutkan dari yang paling awal daftar.
-- `data/registrations.json` tidak bisa diakses lewat URL; server memblokir path `/data/`.
-- Kalau server dimatikan, data tetap ada dan dibaca lagi saat server dinyalakan.
+- `data/registrations.json` tidak bisa diakses lewat URL; server lokal memblokir path `/data/`.
+- Di Netlify, file sumber functions dan data lokal engga ikut ke-publish karena publish directory-nya cuma `dist/`.
 
-Data lokal dan data Cloudflare terpisah. Pendaftar di `127.0.0.1` tidak otomatis muncul di `pages.dev`, dan sebaliknya.
+Data lokal dan data Netlify terpisah. Pendaftar di `127.0.0.1` tidak otomatis muncul di domain Netlify, dan sebaliknya.
 
 ## Profil host
 
@@ -130,16 +130,17 @@ Yang ditampilkan: nickname, status online, jumlah teman/follower/following, nega
 
 Alurnya:
 
-- Halaman memanggil `/api/profile?uid=320454366` (proxy di `server.js` atau `functions/api/profile.js`).
+- Halaman memanggil `/api/profile?uid=320454366` (proxy di `server.js` atau `netlify/functions/profile.mjs`).
 - Kalau proxy tidak ada, halaman coba panggil API langsung.
 - Foto profil HTTP otomatis dialihkan lewat `images.weserv.nl` saat halaman dibuka via HTTPS, lalu fallback ke huruf awal kalau gambar tetap gagal.
 
 ## Catatan deploy
 
 - `npm run build` cuma dipakai untuk deploy. Untuk kerja lokal, cukup `npm run dev`.
-- `dist/` dan `node_modules/` tidak ikut Git.
+- `dist/`, `node_modules/`, dan `.netlify/` tidak ikut Git.
 - `data/registrations.json` tidak ikut Git supaya data pendaftar tidak kebawa ke repo.
-- Cloudflare Pages memakai KV `REGISTRATIONS`; tanpa binding itu, pendaftaran dan daftar peserta bakal balikin error.
+- Netlify Functions jalan di Node 22 sesuai `netlify.toml`.
+- Netlify Blobs dipakai buat data pendaftaran; engga ada binding manual yang perlu dipasang.
 - Font: Cormorant Garamond + Jost dari Google Fonts; ada fallback serif/sans sistem.
 - Animasi menghormati `prefers-reduced-motion`.
 - Tombol **Salin Info** menyalin ringkasan undangan ke clipboard.

@@ -1,5 +1,11 @@
+// Pendaftaran UID konser. Data disimpan di Netlify Blobs, jadi tetap ada
+// walau site di-deploy ulang.
+
+import { getStore } from "@netlify/blobs";
+
 const API = "https://checkprofile.xeon-eb0.workers.dev/";
-const KV_KEY = "registrations";
+const STORE_NAME = "registrations";
+const STORE_KEY = "entries";
 
 function json(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
@@ -61,16 +67,13 @@ async function fetchProfile(uid) {
   };
 }
 
-export async function onRequest({ request, env }) {
+function getRegistrationStore() {
+  return getStore({ name: STORE_NAME, consistency: "strong" });
+}
+
+export default async function handler(request) {
   if (request.method !== "POST") {
     return json({ error: "Pakai POST." }, 405);
-  }
-
-  if (!env.REGISTRATIONS) {
-    return json(
-      { error: "Pendaftaran belum disiapkan. Hubungi panitia." },
-      500
-    );
   }
 
   let body;
@@ -110,10 +113,11 @@ export async function onRequest({ request, env }) {
     );
   }
 
+  const store = getRegistrationStore();
   let entries;
 
   try {
-    const stored = await env.REGISTRATIONS.get(KV_KEY, { type: "json" });
+    const stored = await store.get(STORE_KEY, { type: "json" });
     entries = Array.isArray(stored) ? stored : [];
   } catch {
     return json(
@@ -146,7 +150,7 @@ export async function onRequest({ request, env }) {
   next.push(entry);
 
   try {
-    await env.REGISTRATIONS.put(KV_KEY, JSON.stringify(next));
+    await store.setJSON(STORE_KEY, next);
   } catch {
     return json(
       { error: "Pendaftaran belum kesimpan. Coba lagi sebentar." },
@@ -161,3 +165,7 @@ export async function onRequest({ request, env }) {
     entry,
   });
 }
+
+export const config = {
+  path: "/api/register",
+};
