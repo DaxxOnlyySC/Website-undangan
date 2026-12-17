@@ -143,7 +143,7 @@ Alurnya:
 - Netlify Blobs dipakai buat data pendaftaran; engga ada binding manual yang perlu dipasang.
 - Font: Cormorant Garamond + Jost dari Google Fonts; ada fallback serif/sans sistem.
 - Animasi menghormati `prefers-reduced-motion`.
-- Panel, kartu, poster, tombol, dan dialog pakai gaya liquid glass: kaca buram dengan blur, kilau di tepi, dan cahaya warna di belakangnya. Kalau perangkat minta transparansi dikurangi (`prefers-reduced-transparency`), kacanya jadi lebih pekat.
+- Panel, kartu, poster, tombol, dan dialog pakai liquid glass edisi parah: kaca tebal dengan blur, gelembung kaca yang ngambang, rim warna muter, kilau diagonal yang nyapu, cahaya warna di belakang tiap bagian, dan highlight yang ngikutin kursor. Kalau perangkat minta transparansi dikurangi (`prefers-reduced-transparency`), kacanya jadi lebih pekat; kalau minta gerakan dikurangi (`prefers-reduced-motion`), animasinya berhenti.
 - Tombol **Salin Info** menyalin ringkasan undangan ke clipboard.
 - Map dan poster bisa diklik untuk dilihat lebih besar.
 - Kode negara ditampilkan sebagai badge (contoh `ID`) plus nama negaranya.

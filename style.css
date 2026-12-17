@@ -3556,3 +3556,1507 @@ body.is-locked {
     transform: none;
   }
 }
+
+/* ============================================================
+   Liquid glass: edisi parah
+   Kaca tebal, rim warna muter, kilau nyapu, gelembung kaca,
+   dan cahaya warna yang ngambang di belakang tiap bagian.
+   ============================================================ */
+@property --lg-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  --lg-base: rgba(26, 16, 11, 0.5);
+  --lg-edge: rgba(255, 240, 214, 0.24);
+  --lg-edge-top: rgba(255, 251, 244, 0.62);
+  --lg-edge-left: rgba(255, 244, 228, 0.42);
+}
+
+@keyframes lgRimSpin {
+  to {
+    --lg-angle: 360deg;
+  }
+}
+
+@keyframes lgSweep {
+  0% {
+    background-position: 175% 0;
+  }
+  60%,
+  100% {
+    background-position: -75% 0;
+  }
+}
+
+@keyframes lgSwirl {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.14);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes lgDriftHeavy {
+  0% {
+    transform: translate3d(-4%, 2%, 0) scale(1.02) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(2%, -4%, 0) scale(1.13) rotate(2deg);
+  }
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.05) rotate(-1deg);
+  }
+}
+
+@keyframes lgOrb {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    border-radius: 46% 54% 62% 38% / 48% 42% 58% 52%;
+  }
+  50% {
+    transform: translate3d(5%, -7%, 0) scale(1.14) rotate(24deg);
+    border-radius: 62% 38% 42% 58% / 56% 62% 38% 44%;
+  }
+  100% {
+    transform: translate3d(-5%, 5%, 0) scale(0.94) rotate(-18deg);
+    border-radius: 38% 62% 55% 45% / 42% 52% 48% 58%;
+  }
+}
+
+@keyframes lgBubble {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(10%, -14%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-8%, 8%, 0) scale(0.96);
+  }
+}
+
+@keyframes lgTitleFlow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+/* ---------- 1. Cahaya ambient di belakang tiap seksi ---------- */
+.letter::before,
+.details::before,
+.register::before,
+.posters::before,
+.schedule::before,
+.band::before,
+.mapjournal::before,
+.cta::before,
+.thanks::before {
+  inset: -34% -24%;
+  background:
+    radial-gradient(
+      42% 46% at 26% 24%,
+      rgba(255, 198, 112, 0.6),
+      transparent 70%
+    ),
+    radial-gradient(
+      34% 40% at 78% 20%,
+      rgba(255, 104, 72, 0.44),
+      transparent 72%
+    ),
+    radial-gradient(
+      38% 44% at 68% 82%,
+      rgba(78, 162, 255, 0.4),
+      transparent 72%
+    ),
+    radial-gradient(
+      34% 38% at 20% 80%,
+      rgba(178, 104, 255, 0.38),
+      transparent 74%
+    ),
+    radial-gradient(
+      24% 28% at 50% 48%,
+      rgba(255, 150, 190, 0.2),
+      transparent 72%
+    );
+  filter: blur(54px) saturate(185%) brightness(1.1);
+  opacity: 0.92;
+  animation: lgDriftHeavy 22s ease-in-out infinite alternate;
+}
+
+.letter::after,
+.details::after,
+.register::after,
+.posters::after,
+.schedule::after,
+.band::after,
+.mapjournal::after,
+.cta::after,
+.thanks::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -32%;
+  right: -14%;
+  width: clamp(440px, 64vw, 900px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 206, 132, 0.34) 38deg,
+    transparent 92deg,
+    rgba(126, 196, 255, 0.28) 158deg,
+    transparent 214deg,
+    rgba(255, 128, 110, 0.24) 286deg,
+    transparent 336deg
+  );
+  filter: blur(46px) saturate(175%);
+  mix-blend-mode: screen;
+  opacity: 0.88;
+  pointer-events: none;
+  animation: lgSwirl 34s linear infinite;
+}
+
+.details::after {
+  top: -36%;
+  right: auto;
+  left: -18%;
+  animation-duration: 42s;
+  animation-direction: reverse;
+}
+
+.register::after {
+  top: auto;
+  right: -16%;
+  bottom: -42%;
+  animation-duration: 38s;
+}
+
+.schedule::after {
+  top: 4%;
+  right: auto;
+  left: -24%;
+  animation-duration: 46s;
+  animation-direction: reverse;
+}
+
+.band::after {
+  top: -34%;
+  right: -18%;
+  animation-duration: 40s;
+}
+
+.mapjournal::after {
+  top: auto;
+  right: auto;
+  bottom: -44%;
+  left: -14%;
+  animation-duration: 44s;
+}
+
+.posters::after {
+  top: -42%;
+  right: auto;
+  left: 12%;
+  animation-duration: 48s;
+  animation-direction: reverse;
+}
+
+.cta::after {
+  top: -24%;
+  right: auto;
+  left: 22%;
+  animation-duration: 36s;
+}
+
+.thanks::after {
+  top: auto;
+  right: 4%;
+  bottom: -48%;
+  animation-duration: 40s;
+  animation-direction: reverse;
+}
+
+/* ---------- 2. Gelembung dan orb kaca yang ngambang ---------- */
+.liquid-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero > .liquid-field {
+  z-index: 2;
+}
+
+.liquid-field span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.liquid-field span:nth-child(odd) {
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      rgba(255, 240, 204, 0.95),
+      rgba(255, 188, 92, 0.72) 30%,
+      rgba(255, 118, 52, 0.28) 58%,
+      transparent 76%
+    );
+  filter: blur(18px) saturate(170%);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  animation: lgOrb 21s ease-in-out infinite alternate;
+}
+
+.liquid-field span:nth-child(even) {
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background:
+    radial-gradient(
+      circle at 30% 24%,
+      rgba(255, 255, 255, 0.52),
+      rgba(255, 255, 255, 0.05) 28%,
+      transparent 54%
+    ),
+    radial-gradient(
+      circle at 72% 76%,
+      rgba(255, 196, 136, 0.24),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(140, 196, 255, 0.1),
+      transparent 70%
+    ),
+    rgba(255, 255, 255, 0.025);
+  -webkit-backdrop-filter: blur(2px) saturate(160%);
+  backdrop-filter: blur(2px) saturate(160%);
+  box-shadow: inset 0 1px 14px rgba(255, 255, 255, 0.42),
+    inset 0 -12px 22px rgba(255, 190, 120, 0.14),
+    inset -6px -6px 14px rgba(120, 180, 255, 0.1),
+    0 12px 34px -14px rgba(0, 0, 0, 0.55);
+  opacity: 0.7;
+  animation: lgBubble 20s ease-in-out infinite alternate;
+}
+
+.liquid-field span:nth-child(1) {
+  width: clamp(170px, 24vw, 330px);
+  aspect-ratio: 1;
+  top: -7%;
+  left: -7%;
+  animation-duration: 22s;
+}
+
+.liquid-field span:nth-child(2) {
+  width: clamp(50px, 7vw, 100px);
+  aspect-ratio: 1;
+  top: 10%;
+  right: 7%;
+  animation-duration: 18s;
+  animation-delay: -5s;
+}
+
+.liquid-field span:nth-child(3) {
+  width: clamp(140px, 20vw, 270px);
+  aspect-ratio: 1;
+  right: -5%;
+  bottom: -10%;
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      rgba(255, 226, 198, 0.92),
+      rgba(255, 122, 92, 0.66) 32%,
+      rgba(208, 70, 132, 0.28) 60%,
+      transparent 78%
+    );
+  animation-duration: 26s;
+  animation-delay: -9s;
+}
+
+.liquid-field span:nth-child(4) {
+  width: clamp(32px, 4.6vw, 64px);
+  aspect-ratio: 1;
+  bottom: 16%;
+  left: 6%;
+  animation-duration: 15s;
+  animation-delay: -3s;
+}
+
+.liquid-field span:nth-child(5) {
+  width: clamp(120px, 17vw, 220px);
+  aspect-ratio: 1;
+  top: 36%;
+  left: 42%;
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      rgba(220, 240, 255, 0.9),
+      rgba(90, 170, 255, 0.58) 32%,
+      rgba(150, 92, 255, 0.28) 60%,
+      transparent 78%
+    );
+  opacity: 0.4;
+  animation-duration: 28s;
+  animation-delay: -12s;
+}
+
+.liquid-field span:nth-child(6) {
+  width: clamp(22px, 3vw, 44px);
+  aspect-ratio: 1;
+  top: 64%;
+  right: 14%;
+  animation-duration: 19s;
+  animation-delay: -7s;
+}
+
+/* ---------- 3. Kaca tebal buat panel dan kartu utama ---------- */
+.letter__card,
+.detail-card,
+.register__panel,
+.register__form,
+.poster__frame,
+.profile,
+.roster,
+.lightbox {
+  --lg-base: rgba(26, 16, 11, 0.5);
+  isolation: isolate;
+  border: 1px solid rgba(255, 240, 214, 0.24);
+  border-top-color: rgba(255, 251, 244, 0.64);
+  border-left-color: rgba(255, 244, 228, 0.44);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E")
+      center / 160px 160px,
+    radial-gradient(
+      130% 100% at var(--mx, 12%) var(--my, 0%),
+      rgba(255, 250, 238, 0.28),
+      transparent 46%
+    ),
+    radial-gradient(
+      52% 44% at var(--mx, 20%) var(--my, 12%),
+      rgba(255, 255, 255, 0.16),
+      transparent 72%
+    ),
+    radial-gradient(
+      60% 52% at 100% 100%,
+      rgba(122, 180, 255, 0.13),
+      transparent 62%
+    ),
+    radial-gradient(
+      56% 48% at 0% 100%,
+      rgba(255, 172, 112, 0.12),
+      transparent 60%
+    ),
+    linear-gradient(
+      112deg,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0.03) 20%,
+      rgba(255, 255, 255, 0) 42%,
+      rgba(255, 255, 255, 0) 62%,
+      rgba(255, 255, 255, 0.05) 84%,
+      rgba(255, 255, 255, 0.11) 100%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 214, 150, 0.07),
+      rgba(120, 190, 255, 0.045) 48%,
+      rgba(255, 140, 165, 0.05) 100%
+    ),
+    var(--lg-base);
+  -webkit-backdrop-filter: blur(30px) saturate(190%) brightness(1.07);
+  backdrop-filter: blur(30px) saturate(190%) brightness(1.07);
+  box-shadow: 0 36px 92px -46px rgba(0, 0, 0, 0.96),
+    0 20px 64px -32px rgba(255, 178, 98, 0.22),
+    0 8px 36px -16px rgba(96, 164, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 2px 28px -10px rgba(255, 255, 255, 0.7),
+    inset 0 -26px 38px -28px rgba(255, 255, 255, 0.3),
+    inset 18px 0 30px -24px rgba(150, 212, 255, 0.55),
+    inset -18px 0 30px -24px rgba(255, 162, 112, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.profile,
+.roster,
+.lightbox {
+  --lg-base: rgba(15, 10, 7, 0.64);
+}
+
+.poster__frame {
+  --lg-base: rgba(28, 18, 12, 0.36);
+}
+
+/* ---------- 4. Kaca buat permukaan yang lebih kecil ---------- */
+.eyebrow,
+.hero__meta,
+.timeline__item,
+.band__member,
+.mapsteps,
+.thanks__group,
+.cta__inner,
+.register__field,
+.register__result,
+.register__count {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255, 240, 214, 0.2);
+  border-top-color: rgba(255, 251, 244, 0.56);
+  border-left-color: rgba(255, 244, 228, 0.38);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E")
+      center / 160px 160px,
+    radial-gradient(
+      120% 100% at var(--mx, 12%) var(--my, 0%),
+      rgba(255, 249, 236, 0.26),
+      transparent 46%
+    ),
+    radial-gradient(
+      48% 40% at var(--mx, 20%) var(--my, 10%),
+      rgba(255, 255, 255, 0.14),
+      transparent 72%
+    ),
+    radial-gradient(
+      58% 50% at 100% 100%,
+      rgba(120, 178, 255, 0.11),
+      transparent 62%
+    ),
+    radial-gradient(
+      54% 46% at 0% 100%,
+      rgba(255, 170, 110, 0.1),
+      transparent 60%
+    ),
+    linear-gradient(
+      112deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.03) 22%,
+      rgba(255, 255, 255, 0) 44%,
+      rgba(255, 255, 255, 0) 62%,
+      rgba(255, 255, 255, 0.05) 84%,
+      rgba(255, 255, 255, 0.1) 100%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 212, 148, 0.06),
+      rgba(124, 190, 255, 0.035) 50%,
+      rgba(255, 146, 168, 0.04) 100%
+    ),
+    rgba(30, 19, 13, 0.42);
+  -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(1.06);
+  backdrop-filter: blur(24px) saturate(185%) brightness(1.06);
+  box-shadow: 0 28px 70px -42px rgba(0, 0, 0, 0.94),
+    0 14px 48px -28px rgba(255, 178, 98, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 2px 22px -10px rgba(255, 255, 255, 0.56),
+    inset 0 -20px 32px -26px rgba(255, 255, 255, 0.24),
+    inset 14px 0 24px -22px rgba(150, 212, 255, 0.45),
+    inset -14px 0 24px -22px rgba(255, 162, 112, 0.42);
+}
+
+.band__member:nth-child(even) {
+  border-left-color: rgba(255, 244, 228, 0.38);
+}
+
+.thanks__group + .thanks__group {
+  border-left-color: rgba(255, 244, 228, 0.38);
+}
+
+.timeline__item:hover,
+.band__member:hover {
+  box-shadow: 0 34px 78px -42px rgba(0, 0, 0, 0.95),
+    0 18px 56px -28px rgba(255, 186, 106, 0.3),
+    0 8px 34px -18px rgba(104, 170, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 2px 26px -10px rgba(255, 255, 255, 0.78),
+    inset 14px 0 24px -22px rgba(160, 218, 255, 0.55),
+    inset -14px 0 24px -22px rgba(255, 168, 118, 0.52);
+}
+
+.register__lead {
+  color: rgba(240, 226, 207, 0.94);
+  text-shadow: 0 1px 14px rgba(8, 4, 2, 0.35);
+}
+
+.register__note {
+  color: rgba(228, 209, 183, 0.86);
+  text-shadow: 0 1px 12px rgba(8, 4, 2, 0.3);
+}
+
+.register__hint {
+  color: rgba(222, 202, 174, 0.84);
+}
+
+.register__count-label {
+  color: rgba(228, 209, 183, 0.86);
+}
+
+.register__input::placeholder {
+  color: rgba(222, 201, 173, 0.52);
+}
+
+.register__count {
+  margin-top: 1.8rem;
+  padding: 1rem 1.15rem 1.05rem;
+  border-radius: 20px;
+}
+
+.register__result {
+  border-color: rgba(255, 226, 166, 0.42);
+  border-top-color: rgba(255, 246, 224, 0.74);
+  border-left-color: rgba(255, 232, 182, 0.56);
+}
+
+.register__field {
+  border-color: rgba(255, 240, 214, 0.26);
+  border-top-color: rgba(255, 251, 244, 0.56);
+  border-left-color: rgba(255, 244, 228, 0.4);
+}
+
+.register__field:focus-within {
+  border-color: rgba(255, 232, 186, 0.8);
+  box-shadow: 0 0 0 3px rgba(255, 200, 120, 0.18),
+    0 10px 30px -16px rgba(255, 180, 90, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 2px 18px -10px rgba(255, 255, 255, 0.5);
+}
+
+.register__prefix {
+  border-right-color: rgba(255, 240, 214, 0.16);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 246, 230, 0.08),
+    rgba(255, 246, 230, 0.01)
+  );
+  text-shadow: 0 0 14px rgba(255, 200, 120, 0.45);
+}
+
+/* ---------- 5. Permukaan kaca tambahan ---------- */
+.eyebrow,
+.hero__meta,
+.mapsteps,
+.thanks__group,
+.cta__inner,
+.poster__frame,
+.btn,
+.detail-card__icon {
+  position: relative;
+}
+
+.btn {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.topbar {
+  border-bottom-color: rgba(255, 236, 204, 0.26);
+  background:
+    radial-gradient(
+      60% 240% at 50% 0%,
+      rgba(255, 196, 112, 0.2),
+      transparent 72%
+    ),
+    linear-gradient(180deg, rgba(24, 15, 10, 0.94), rgba(11, 7, 5, 0.97));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 14px 34px -18px rgba(0, 0, 0, 0.9),
+    0 10px 30px -22px rgba(255, 178, 98, 0.35);
+}
+
+.topbar__credit {
+  text-shadow: 0 0 18px rgba(255, 196, 112, 0.45),
+    0 1px 14px rgba(217, 179, 112, 0.35);
+}
+
+.frame {
+  border-color: rgba(255, 226, 172, 0.4);
+  box-shadow: inset 0 0 100px rgba(255, 208, 142, 0.09),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 0 60px -20px rgba(255, 190, 110, 0.25);
+}
+
+.hero__veil {
+  background:
+    radial-gradient(
+      ellipse 46% 40% at 18% 28%,
+      rgba(255, 174, 92, 0.2),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 36% at 84% 66%,
+      rgba(96, 156, 255, 0.16),
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(13, 8, 6, 0.82) 0%,
+      rgba(13, 8, 6, 0.48) 24%,
+      rgba(13, 8, 6, 0.16) 48%,
+      rgba(13, 8, 6, 0.58) 78%,
+      var(--bg) 100%
+    ),
+    radial-gradient(
+      ellipse 78% 62% at 50% 42%,
+      rgba(13, 8, 6, 0.04) 0%,
+      rgba(13, 8, 6, 0.32) 72%,
+      rgba(13, 8, 6, 0.7) 100%
+    );
+}
+
+.hero__title em {
+  background-image: linear-gradient(
+    100deg,
+    #fbeed0 0%,
+    #e9c887 28%,
+    #fff7df 46%,
+    #d8ae62 62%,
+    #bd8945 100%
+  );
+  background-size: 220% 100%;
+  animation: lgTitleFlow 7s ease-in-out infinite alternate;
+}
+
+.scroll-cue {
+  gap: 0.55rem;
+  padding: 0.6rem 0.95rem 0.45rem;
+  border: 1px solid rgba(255, 240, 214, 0.24);
+  border-top-color: rgba(255, 252, 246, 0.56);
+  border-radius: 999px;
+  background: linear-gradient(
+      160deg,
+      rgba(255, 246, 230, 0.14),
+      rgba(255, 246, 230, 0.03)
+    ),
+    rgba(22, 14, 10, 0.35);
+  -webkit-backdrop-filter: blur(16px) saturate(175%);
+  backdrop-filter: blur(16px) saturate(175%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 16px 34px -20px rgba(0, 0, 0, 0.9);
+  isolation: isolate;
+}
+
+.scroll-cue i {
+  width: 2px;
+  height: 34px;
+  border-radius: 999px;
+}
+
+.detail-card__icon {
+  border-color: rgba(255, 244, 228, 0.4);
+  background:
+    radial-gradient(
+      circle at 32% 26%,
+      rgba(255, 255, 255, 0.36),
+      rgba(255, 255, 255, 0.04) 42%,
+      rgba(217, 179, 112, 0.12)
+    ),
+    radial-gradient(
+      circle at 70% 80%,
+      rgba(120, 180, 255, 0.14),
+      transparent 55%
+    ),
+    rgba(30, 20, 14, 0.35);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    inset 0 -8px 14px -8px rgba(0, 0, 0, 0.55),
+    0 10px 24px -12px rgba(0, 0, 0, 0.75);
+}
+
+.badge {
+  border-color: rgba(255, 240, 214, 0.24);
+  border-top-color: rgba(255, 250, 240, 0.52);
+  background: linear-gradient(
+      155deg,
+      rgba(255, 246, 230, 0.16),
+      rgba(255, 246, 230, 0.03)
+    ),
+    rgba(30, 20, 14, 0.35);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 6px 14px -10px rgba(0, 0, 0, 0.7);
+}
+
+.mapjournal__zoom {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.22),
+      rgba(255, 255, 255, 0.04)
+    ),
+    rgba(16, 10, 7, 0.42);
+  -webkit-backdrop-filter: blur(16px) saturate(175%);
+  backdrop-filter: blur(16px) saturate(175%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 22px -12px rgba(0, 0, 0, 0.7);
+}
+
+.poster__hint {
+  position: relative;
+  padding: 0.3rem 0.62rem;
+  border: 1px solid rgba(255, 240, 214, 0.18);
+  border-top-color: rgba(255, 250, 240, 0.44);
+  border-radius: 999px;
+  background: linear-gradient(
+      155deg,
+      rgba(255, 246, 230, 0.12),
+      rgba(255, 246, 230, 0.02)
+    ),
+    rgba(28, 18, 12, 0.35);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  color: rgba(232, 208, 172, 0.78);
+}
+
+.ribbon {
+  border-block-color: rgba(255, 240, 214, 0.2);
+  background:
+    radial-gradient(
+      60% 160% at 18% 0%,
+      rgba(255, 198, 118, 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 160% at 82% 100%,
+      rgba(100, 166, 255, 0.12),
+      transparent 72%
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+    0 20px 50px -34px rgba(0, 0, 0, 0.9);
+}
+
+.ribbon__group span {
+  color: rgba(242, 214, 158, 0.72);
+  text-shadow: 0 0 18px rgba(255, 196, 112, 0.25);
+}
+
+.footer__inner {
+  width: min(780px, 90vw);
+  padding: clamp(1.9rem, 4.5vw, 2.8rem) clamp(1.4rem, 4vw, 2.5rem);
+  border: 1px solid rgba(255, 240, 214, 0.2);
+  border-top-color: rgba(255, 252, 246, 0.54);
+  border-left-color: rgba(255, 244, 228, 0.36);
+  border-radius: 28px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E")
+      center / 160px 160px,
+    radial-gradient(
+      130% 100% at var(--mx, 12%) var(--my, 0%),
+      rgba(255, 249, 236, 0.24),
+      transparent 46%
+    ),
+    radial-gradient(
+      58% 50% at 100% 100%,
+      rgba(120, 178, 255, 0.12),
+      transparent 62%
+    ),
+    radial-gradient(
+      54% 46% at 0% 100%,
+      rgba(255, 170, 110, 0.1),
+      transparent 60%
+    ),
+    linear-gradient(
+      112deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.03) 22%,
+      rgba(255, 255, 255, 0) 44%,
+      rgba(255, 255, 255, 0) 62%,
+      rgba(255, 255, 255, 0.05) 84%,
+      rgba(255, 255, 255, 0.1) 100%
+    ),
+    rgba(22, 14, 10, 0.44);
+  -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
+  backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
+  box-shadow: 0 30px 74px -40px rgba(0, 0, 0, 0.94),
+    0 16px 50px -28px rgba(255, 178, 98, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 2px 24px -10px rgba(255, 255, 255, 0.56),
+    inset 14px 0 24px -22px rgba(150, 212, 255, 0.45),
+    inset -14px 0 24px -22px rgba(255, 162, 112, 0.42);
+}
+
+.kicker {
+  text-shadow: 0 0 22px rgba(255, 190, 110, 0.32);
+}
+
+.section__head h2 em,
+.mapjournal__body h2 em,
+.cta h2 em,
+.thanks__title em {
+  text-shadow: 0 0 34px rgba(255, 184, 98, 0.28);
+}
+
+/* ---------- 6. Dialog: kaca lebih tebal ---------- */
+.profile__stats {
+  border: 1px solid rgba(255, 240, 214, 0.18);
+  border-top-color: rgba(255, 248, 236, 0.46);
+  border-radius: 18px;
+  background: linear-gradient(
+      160deg,
+      rgba(255, 246, 230, 0.1),
+      rgba(255, 246, 230, 0.02)
+    ),
+    rgba(255, 255, 255, 0.02);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 14px 30px -22px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+.profile__stats > div + div {
+  border-left-color: rgba(255, 240, 214, 0.14);
+}
+
+.profile__meta > div {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(255, 240, 214, 0.12);
+  border-radius: 12px;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 246, 230, 0.08),
+    rgba(255, 246, 230, 0.015)
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.profile__avatar {
+  border-color: rgba(255, 238, 208, 0.5);
+  box-shadow: 0 0 0 4px rgba(217, 179, 112, 0.08),
+    0 0 30px -6px rgba(255, 190, 110, 0.35),
+    inset 0 1px 10px rgba(255, 255, 255, 0.2);
+}
+
+.roster__summary {
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(255, 240, 214, 0.16);
+  border-top-color: rgba(255, 248, 236, 0.44);
+  border-radius: 16px;
+  background: linear-gradient(
+      155deg,
+      rgba(255, 246, 230, 0.1),
+      rgba(255, 246, 230, 0.02)
+    ),
+    rgba(255, 255, 255, 0.02);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.roster__refresh {
+  padding: 0.42rem 0.8rem;
+  border: 1px solid rgba(255, 240, 214, 0.22);
+  border-top-color: rgba(255, 250, 240, 0.5);
+  border-radius: 999px;
+  background: linear-gradient(
+      155deg,
+      rgba(255, 246, 230, 0.14),
+      rgba(255, 246, 230, 0.03)
+    ),
+    rgba(30, 20, 14, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+}
+
+.roster__refresh:hover {
+  border-color: rgba(255, 232, 186, 0.7);
+  background: linear-gradient(
+      155deg,
+      rgba(255, 246, 230, 0.22),
+      rgba(255, 246, 230, 0.05)
+    ),
+    rgba(30, 20, 14, 0.35);
+}
+
+.roster__list {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+
+.roster__list .roster__row {
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(255, 240, 214, 0.14);
+  border-top-color: rgba(255, 250, 240, 0.38);
+  border-radius: 16px;
+  background: linear-gradient(
+      155deg,
+      rgba(255, 246, 230, 0.08),
+      rgba(255, 246, 230, 0.015)
+    ),
+    rgba(255, 255, 255, 0.018);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 10px 24px -20px rgba(0, 0, 0, 0.8);
+  transition: transform 0.3s var(--ease), border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.roster__list .roster__row:last-child {
+  border-bottom: 1px solid rgba(255, 240, 214, 0.14);
+}
+
+.roster__list .roster__row:hover {
+  transform: translateX(3px);
+  border-color: rgba(255, 232, 186, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 12px 28px -18px rgba(0, 0, 0, 0.85);
+}
+
+.roster__badge {
+  border-color: rgba(255, 240, 214, 0.28);
+  border-top-color: rgba(255, 250, 240, 0.55);
+  border-radius: 8px;
+  background: linear-gradient(
+      155deg,
+      rgba(255, 246, 230, 0.18),
+      rgba(255, 246, 230, 0.03)
+    ),
+    rgba(217, 179, 112, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.profile__close,
+.roster__close,
+.lightbox__close {
+  border-color: rgba(255, 240, 214, 0.26);
+  border-top-color: rgba(255, 250, 240, 0.52);
+  background: linear-gradient(
+      155deg,
+      rgba(255, 246, 230, 0.14),
+      rgba(255, 246, 230, 0.03)
+    ),
+    rgba(30, 20, 14, 0.35);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 8px 18px -12px rgba(0, 0, 0, 0.7);
+}
+
+.toast {
+  border: 1px solid rgba(255, 250, 240, 0.55);
+  box-shadow: 0 20px 46px -14px rgba(0, 0, 0, 0.72),
+    0 12px 34px -18px rgba(255, 186, 106, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* ---------- 7. Rim warna muter ala kristal ---------- */
+.letter__card::after,
+.detail-card::after,
+.register__panel::after,
+.register__form::after,
+.register__field::after,
+.register__result::after,
+.register__count::after,
+.eyebrow::after,
+.hero__meta::after,
+.timeline__item::after,
+.band__member::after,
+.mapsteps::after,
+.poster__frame::after,
+.thanks__group::after,
+.cta__inner::after,
+.footer__inner::after,
+.profile::after,
+.roster::after,
+.lightbox::after,
+.btn::after,
+.scroll-cue::after,
+.detail-card__icon::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 4;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--lg-angle, 0deg),
+    rgba(255, 255, 255, 0.9) 0deg,
+    rgba(255, 208, 140, 0.28) 52deg,
+    rgba(146, 208, 255, 0.78) 112deg,
+    rgba(255, 255, 255, 0.14) 178deg,
+    rgba(255, 152, 112, 0.62) 240deg,
+    rgba(186, 154, 255, 0.58) 306deg,
+    rgba(255, 255, 255, 0.9) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.72;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  animation: lgRimSpin var(--lg-rim-speed, 12s) linear infinite;
+  animation-delay: var(--lg-rim-delay, 0s);
+}
+
+/* ---------- 8. Kilau diagonal yang nyapu permukaan kaca ---------- */
+.letter__card::before,
+.eyebrow::before,
+.hero__meta::before,
+.register__form::before,
+.register__field::before,
+.register__result::before,
+.register__count::before,
+.band__member::before,
+.mapsteps::before,
+.thanks__group::before,
+.cta__inner::before,
+.footer__inner::before,
+.profile::before,
+.roster::before,
+.btn::before,
+.scroll-cue::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: linear-gradient(
+    112deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.1) 42%,
+    rgba(255, 255, 255, 0.26) 50%,
+    rgba(255, 255, 255, 0.08) 58%,
+    transparent 70%
+  );
+  background-size: 280% 100%;
+  background-repeat: no-repeat;
+  background-position: 175% 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: lgSweep var(--lg-sweep-speed, 10s) ease-in-out infinite;
+  animation-delay: var(--lg-sweep-delay, 0s);
+}
+
+.letter__card {
+  --lg-sweep-speed: 11s;
+  --lg-sweep-delay: -1.5s;
+  --lg-rim-speed: 14s;
+}
+
+.detail-card:nth-child(2n)::after,
+.timeline__item:nth-child(2n)::after,
+.band__member:nth-child(2n)::after {
+  animation-delay: -4.5s;
+}
+
+.detail-card:nth-child(3n)::after,
+.timeline__item:nth-child(3n)::after,
+.band__member:nth-child(3n)::after {
+  animation-delay: -8s;
+}
+
+.eyebrow {
+  --lg-sweep-speed: 9s;
+  --lg-sweep-delay: -4s;
+  --lg-rim-speed: 9s;
+}
+
+.hero__meta {
+  --lg-sweep-speed: 12s;
+  --lg-sweep-delay: -6.5s;
+  --lg-rim-speed: 16s;
+}
+
+.register__form {
+  --lg-sweep-speed: 10s;
+  --lg-sweep-delay: -3.5s;
+  --lg-rim-speed: 13s;
+}
+
+.register__field {
+  --lg-sweep-speed: 8s;
+  --lg-sweep-delay: -7s;
+  --lg-rim-speed: 10s;
+}
+
+.register__result {
+  --lg-sweep-speed: 9s;
+  --lg-sweep-delay: -2s;
+  --lg-rim-speed: 11s;
+}
+
+.register__count {
+  --lg-sweep-speed: 11s;
+  --lg-sweep-delay: -5s;
+  --lg-rim-speed: 15s;
+}
+
+.band__member:nth-child(2n) {
+  --lg-sweep-delay: -3.5s;
+}
+
+.band__member:nth-child(3n) {
+  --lg-sweep-delay: -6.5s;
+}
+
+.band__member:nth-child(4n) {
+  --lg-sweep-delay: -9s;
+}
+
+.thanks__group + .thanks__group {
+  --lg-sweep-delay: -5.5s;
+}
+
+.cta__inner {
+  --lg-sweep-speed: 10s;
+  --lg-sweep-delay: -3s;
+  --lg-rim-speed: 15s;
+}
+
+.footer__inner {
+  --lg-sweep-speed: 13s;
+  --lg-sweep-delay: -8s;
+  --lg-rim-speed: 18s;
+}
+
+.profile {
+  --lg-sweep-speed: 12s;
+  --lg-sweep-delay: -4s;
+  --lg-rim-speed: 14s;
+}
+
+.roster {
+  --lg-sweep-speed: 11s;
+  --lg-sweep-delay: -2s;
+  --lg-rim-speed: 13s;
+}
+
+.lightbox {
+  --lg-rim-speed: 16s;
+}
+
+.btn--gold {
+  --lg-rim-speed: 7s;
+}
+
+.btn--ghost {
+  --lg-rim-speed: 10s;
+}
+
+.scroll-cue {
+  --lg-sweep-speed: 8s;
+  --lg-sweep-delay: -3s;
+  --lg-rim-speed: 9s;
+}
+
+/* Rim makin nyala pas disentuh. */
+.detail-card:hover::after,
+.timeline__item:hover::after,
+.band__member:hover::after,
+.poster__frame:hover::after,
+.poster__frame:focus-visible::after,
+.thanks__group:hover::after,
+.thanks__group:focus-within::after,
+.cta__inner:hover::after,
+.letter__card:hover::after,
+.register__panel:hover::after,
+.register__form:focus-within::after,
+.btn:hover::after,
+.btn:focus-visible::after {
+  opacity: 1;
+}
+
+/* ---------- 9. Fallback & pengaturan aksesibilitas ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .letter::before,
+  .details::before,
+  .register::before,
+  .posters::before,
+  .schedule::before,
+  .band::before,
+  .mapjournal::before,
+  .cta::before,
+  .thanks::before,
+  .letter::after,
+  .details::after,
+  .register::after,
+  .posters::after,
+  .schedule::after,
+  .band::after,
+  .mapjournal::after,
+  .cta::after,
+  .thanks::after,
+  .liquid-field span:nth-child(n),
+  .hero__title em {
+    animation: none;
+  }
+
+  .letter__card::before,
+  .eyebrow::before,
+  .hero__meta::before,
+  .register__form::before,
+  .register__field::before,
+  .register__result::before,
+  .register__count::before,
+  .band__member::before,
+  .mapsteps::before,
+  .thanks__group::before,
+  .cta__inner::before,
+  .footer__inner::before,
+  .profile::before,
+  .roster::before,
+  .btn::before,
+  .scroll-cue::before {
+    animation: none;
+    background-position: 50% 0;
+    opacity: 0.45;
+  }
+
+  .letter__card::after,
+  .detail-card::after,
+  .register__panel::after,
+  .register__form::after,
+  .register__field::after,
+  .register__result::after,
+  .register__count::after,
+  .eyebrow::after,
+  .hero__meta::after,
+  .timeline__item::after,
+  .band__member::after,
+  .mapsteps::after,
+  .poster__frame::after,
+  .thanks__group::after,
+  .cta__inner::after,
+  .footer__inner::after,
+  .profile::after,
+  .roster::after,
+  .lightbox::after,
+  .btn::after,
+  .scroll-cue::after,
+  .detail-card__icon::after {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .letter::after,
+  .details::after,
+  .register::after,
+  .posters::after,
+  .schedule::after,
+  .band::after,
+  .mapjournal::after,
+  .cta::after,
+  .thanks::after,
+  .liquid-field {
+    display: none;
+  }
+
+  .letter__card,
+  .detail-card,
+  .register__panel,
+  .register__form,
+  .poster__frame,
+  .profile,
+  .roster,
+  .lightbox,
+  .eyebrow,
+  .hero__meta,
+  .timeline__item,
+  .band__member,
+  .mapsteps,
+  .thanks__group,
+  .cta__inner,
+  .register__field,
+  .register__result,
+  .register__count,
+  .footer__inner,
+  .profile__stats,
+  .roster__summary,
+  .roster__list .roster__row {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .letter__card,
+  .detail-card,
+  .register__panel,
+  .register__form,
+  .poster__frame,
+  .profile,
+  .roster,
+  .lightbox,
+  .eyebrow,
+  .hero__meta,
+  .timeline__item,
+  .band__member,
+  .mapsteps,
+  .thanks__group,
+  .cta__inner,
+  .register__field,
+  .register__result,
+  .register__count,
+  .footer__inner {
+    background: rgba(22, 14, 10, 0.96);
+  }
+
+  .letter__card::before,
+  .letter__card::after,
+  .detail-card::after,
+  .register__panel::after,
+  .register__form::before,
+  .register__form::after,
+  .eyebrow::before,
+  .eyebrow::after,
+  .hero__meta::before,
+  .hero__meta::after,
+  .band__member::before,
+  .band__member::after,
+  .mapsteps::before,
+  .mapsteps::after,
+  .thanks__group::before,
+  .thanks__group::after,
+  .cta__inner::before,
+  .cta__inner::after,
+  .footer__inner::before,
+  .footer__inner::after,
+  .profile::before,
+  .profile::after,
+  .roster::before,
+  .roster::after,
+  .lightbox::after,
+  .register__field::before,
+  .register__field::after,
+  .register__result::before,
+  .register__result::after,
+  .register__count::before,
+  .register__count::after,
+  .timeline__item::after {
+    display: none;
+  }
+}
+
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .letter__card,
+  .detail-card,
+  .register__panel,
+  .register__form,
+  .poster__frame,
+  .profile,
+  .roster,
+  .lightbox,
+  .eyebrow,
+  .hero__meta,
+  .timeline__item,
+  .band__member,
+  .mapsteps,
+  .thanks__group,
+  .cta__inner,
+  .register__field,
+  .register__result,
+  .register__count,
+  .footer__inner {
+    background: rgba(22, 14, 10, 0.96);
+  }
+}
+
+@media (max-width: 380px) {
+  .profile__meta > div {
+    gap: 0.6rem;
+    padding-inline: 0.6rem;
+    font-size: 0.74rem;
+  }
+
+  .profile__meta dt {
+    white-space: nowrap;
+  }
+}
+
+/* ---------- 10. Layar kecil: tetap kaca, blur dikit dikurangi ---------- */
+@media (max-width: 720px) {
+  .letter::before,
+  .details::before,
+  .register::before,
+  .posters::before,
+  .schedule::before,
+  .band::before,
+  .mapjournal::before,
+  .cta::before,
+  .thanks::before {
+    filter: blur(44px) saturate(160%);
+    opacity: 0.8;
+    animation: none;
+  }
+
+  .letter::after,
+  .details::after,
+  .register::after,
+  .posters::after,
+  .schedule::after,
+  .band::after,
+  .mapjournal::after,
+  .cta::after,
+  .thanks::after {
+    filter: blur(36px) saturate(150%);
+    opacity: 0.62;
+  }
+
+  .liquid-field span:nth-child(5),
+  .liquid-field span:nth-child(6) {
+    display: none;
+  }
+
+  .liquid-field span:nth-child(odd) {
+    filter: blur(14px) saturate(150%);
+    opacity: 0.48;
+  }
+
+  .letter__card,
+  .detail-card,
+  .register__panel,
+  .register__form,
+  .poster__frame,
+  .profile,
+  .roster,
+  .lightbox {
+    -webkit-backdrop-filter: blur(20px) saturate(175%) brightness(1.05);
+    backdrop-filter: blur(20px) saturate(175%) brightness(1.05);
+  }
+
+  .eyebrow,
+  .hero__meta,
+  .timeline__item,
+  .band__member,
+  .mapsteps,
+  .thanks__group,
+  .cta__inner,
+  .register__field,
+  .register__result,
+  .register__count,
+  .footer__inner {
+    -webkit-backdrop-filter: blur(16px) saturate(170%) brightness(1.04);
+    backdrop-filter: blur(16px) saturate(170%) brightness(1.04);
+  }
+
+  .footer__inner {
+    border-radius: 22px;
+  }
+
+  .register__count {
+    padding: 0.9rem 1rem 0.95rem;
+    border-radius: 18px;
+  }
+}

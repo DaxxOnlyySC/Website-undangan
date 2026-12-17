@@ -44,28 +44,42 @@
     revealEls.forEach((el) => el.classList.add("is-in"));
   }
 
-  /* ---------- kilau kaca yang ngikutin kursor ---------- */
+  /* ---------- kilau kaca berlapis yang ngikutin kursor ---------- */
   const glassSelector = [
+    ".topbar",
     ".eyebrow",
     ".hero__meta",
+    ".scroll-cue",
     ".letter__card",
     ".detail-card",
+    ".detail-card__icon",
     ".register__panel",
     ".register__form",
+    ".register__count",
+    ".register__field",
+    ".register__result",
     ".timeline__item",
+    ".badge",
     ".band__member",
     ".mapsteps",
     ".poster__frame",
+    ".poster__hint",
     ".thanks__group",
     ".cta__inner",
+    ".footer__inner",
+    ".btn",
     ".profile",
     ".roster",
+    ".roster__summary",
+    ".roster__row",
+    ".roster__refresh",
     ".lightbox",
+    ".toast",
   ].join(", ");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
   if (finePointer.matches && !reduceMotion.matches) {
-    let activeGlass = null;
+    const activeGlass = new Set();
     let glassFrame = 0;
     let pointerEvent = null;
 
@@ -73,28 +87,33 @@
       glassFrame = 0;
       if (!pointerEvent) return;
 
-      const target =
-        pointerEvent.target instanceof Element
-          ? pointerEvent.target.closest(glassSelector)
-          : null;
+      const targets = [];
+      let node =
+        pointerEvent.target instanceof Element ? pointerEvent.target : null;
 
-      if (target !== activeGlass) {
-        if (activeGlass) {
-          activeGlass.style.removeProperty("--mx");
-          activeGlass.style.removeProperty("--my");
-        }
-        activeGlass = target;
+      while (node && node !== document.documentElement) {
+        if (node.matches(glassSelector)) targets.push(node);
+        node = node.parentElement;
       }
 
-      if (!activeGlass) return;
+      activeGlass.forEach((el) => {
+        if (!targets.includes(el)) {
+          el.style.removeProperty("--mx");
+          el.style.removeProperty("--my");
+          activeGlass.delete(el);
+        }
+      });
 
-      const rect = activeGlass.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
+      targets.forEach((el) => {
+        activeGlass.add(el);
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
 
-      const x = ((pointerEvent.clientX - rect.left) / rect.width) * 100;
-      const y = ((pointerEvent.clientY - rect.top) / rect.height) * 100;
-      activeGlass.style.setProperty("--mx", `${Math.min(100, Math.max(0, x)).toFixed(1)}%`);
-      activeGlass.style.setProperty("--my", `${Math.min(100, Math.max(0, y)).toFixed(1)}%`);
+        const x = ((pointerEvent.clientX - rect.left) / rect.width) * 100;
+        const y = ((pointerEvent.clientY - rect.top) / rect.height) * 100;
+        el.style.setProperty("--mx", `${Math.min(100, Math.max(0, x)).toFixed(1)}%`);
+        el.style.setProperty("--my", `${Math.min(100, Math.max(0, y)).toFixed(1)}%`);
+      });
     };
 
     document.addEventListener(
@@ -106,14 +125,33 @@
       { passive: true }
     );
 
-    document.documentElement.addEventListener("pointerleave", () => {
-      if (activeGlass) {
-        activeGlass.style.removeProperty("--mx");
-        activeGlass.style.removeProperty("--my");
-        activeGlass = null;
-      }
-    });
+    const clearGlass = () => {
+      activeGlass.forEach((el) => {
+        el.style.removeProperty("--mx");
+        el.style.removeProperty("--my");
+      });
+      activeGlass.clear();
+    };
+
+    document.documentElement.addEventListener("pointerleave", clearGlass);
+    window.addEventListener("blur", clearGlass);
   }
+
+  /* ---------- gelembung kaca dekoratif di tiap bagian ---------- */
+  const liquidHosts = document.querySelectorAll(
+    ".hero, .letter, .details, .register, .schedule, .band, .mapjournal, .posters, .cta, .thanks"
+  );
+
+  liquidHosts.forEach((host) => {
+    if (host.querySelector(":scope > .liquid-field")) return;
+    const field = document.createElement("div");
+    field.className = "liquid-field";
+    field.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 6; i += 1) {
+      field.appendChild(document.createElement("span"));
+    }
+    host.prepend(field);
+  });
 
   /* ---------- copy invitation ---------- */
   const toast = document.querySelector(".toast");
