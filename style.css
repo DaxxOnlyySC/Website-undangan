@@ -2764,3 +2764,441 @@ body.is-locked {
     transition: none;
   }
 }
+
+/* ===== Liquid glass ===== */
+:root {
+  --glass-edge: rgba(255, 240, 214, 0.2);
+  --glass-edge-strong: rgba(255, 240, 214, 0.44);
+  --glass-tint: rgba(32, 21, 15, 0.42);
+  --glass-radius-lg: 30px;
+  --glass-radius-md: 22px;
+  --glass-radius-sm: 14px;
+}
+
+/* Cahaya warna di belakang panel, biar blur kacanya ada yang diburamkan. */
+.letter,
+.details,
+.register,
+.posters {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.letter::before,
+.details::before,
+.register::before,
+.posters::before {
+  content: "";
+  position: absolute;
+  inset: -22% -12%;
+  z-index: -1;
+  background:
+    radial-gradient(
+      40% 46% at 30% 26%,
+      rgba(236, 190, 112, 0.42),
+      transparent 72%
+    ),
+    radial-gradient(
+      32% 38% at 74% 22%,
+      rgba(210, 108, 56, 0.3),
+      transparent 74%
+    ),
+    radial-gradient(
+      34% 40% at 62% 82%,
+      rgba(92, 156, 208, 0.24),
+      transparent 74%
+    ),
+    radial-gradient(
+      26% 32% at 24% 80%,
+      rgba(148, 106, 202, 0.2),
+      transparent 76%
+    );
+  filter: blur(58px) saturate(150%);
+  opacity: 0.88;
+  pointer-events: none;
+  animation: glassDrift 28s ease-in-out infinite alternate;
+}
+
+@keyframes glassDrift {
+  from {
+    transform: translate3d(-1.5%, 1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(1.5%, -1.5%, 0) scale(1.06);
+  }
+}
+
+/* Badan kaca: tint gelap, kilau diagonal, dan garis cahaya di tepi. */
+.letter__card,
+.detail-card,
+.register__panel,
+.register__form,
+.poster__frame,
+.profile,
+.roster,
+.lightbox {
+  border: 1px solid rgba(255, 240, 214, 0.16);
+  border-top-color: rgba(255, 250, 240, 0.42);
+  border-left-color: rgba(255, 244, 228, 0.28);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")
+      center / 160px 160px,
+    radial-gradient(
+      130% 110% at 4% 0%,
+      rgba(255, 247, 230, 0.2),
+      transparent 46%
+    ),
+    radial-gradient(
+      70% 60% at 0% 100%,
+      rgba(255, 236, 204, 0.07),
+      transparent 60%
+    ),
+    linear-gradient(
+      112deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.03) 24%,
+      rgba(255, 255, 255, 0) 44%,
+      rgba(255, 255, 255, 0) 62%,
+      rgba(255, 255, 255, 0.06) 84%,
+      rgba(255, 255, 255, 0.12) 100%
+    ),
+    var(--glass-tint);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: 0 32px 80px -48px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 2px 18px -10px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    inset 1px 0 0 rgba(255, 255, 255, 0.08),
+    inset -1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.letter__card {
+  border-radius: var(--glass-radius-lg);
+}
+
+.detail-card {
+  border-radius: var(--glass-radius-md);
+}
+
+.register__panel {
+  border-radius: var(--glass-radius-lg);
+}
+
+.register__form {
+  border-radius: var(--glass-radius-md);
+}
+
+.poster__frame {
+  align-items: center;
+  padding: 12px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.poster__frame img {
+  border-radius: 14px;
+}
+
+.profile,
+.roster {
+  border-radius: 28px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")
+      center / 160px 160px,
+    radial-gradient(
+      130% 90% at 4% 0%,
+      rgba(255, 247, 230, 0.2),
+      transparent 46%
+    ),
+    linear-gradient(
+      112deg,
+      rgba(255, 255, 255, 0.13) 0%,
+      rgba(255, 255, 255, 0.03) 24%,
+      rgba(255, 255, 255, 0) 44%,
+      rgba(255, 255, 255, 0) 62%,
+      rgba(255, 255, 255, 0.06) 84%,
+      rgba(255, 255, 255, 0.1) 100%
+    ),
+    rgba(19, 13, 9, 0.66);
+}
+
+.lightbox {
+  border-radius: 24px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")
+      center / 160px 160px,
+    radial-gradient(
+      130% 90% at 4% 0%,
+      rgba(255, 247, 230, 0.16),
+      transparent 46%
+    ),
+    linear-gradient(
+      112deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.02) 24%,
+      rgba(255, 255, 255, 0) 44%,
+      rgba(255, 255, 255, 0) 64%,
+      rgba(255, 255, 255, 0.05) 86%,
+      rgba(255, 255, 255, 0.08) 100%
+    ),
+    rgba(15, 10, 7, 0.8);
+}
+
+.lightbox__img {
+  border-radius: 14px;
+}
+
+/* Bingkai dalam ikut melengkung, bukan kotak di dalam kaca. */
+.detail-card::before {
+  inset: 7px;
+  border-radius: calc(var(--glass-radius-md) - 7px);
+  border-color: rgba(255, 240, 214, 0.08);
+}
+
+.register__panel::before {
+  inset: 8px;
+  border-radius: calc(var(--glass-radius-lg) - 9px);
+  border-color: rgba(255, 240, 214, 0.07);
+}
+
+.detail-card:hover {
+  border-color: rgba(255, 240, 214, 0.22);
+  border-top-color: rgba(255, 250, 240, 0.62);
+  border-left-color: rgba(255, 244, 228, 0.42);
+  box-shadow: 0 40px 92px -46px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 2px 20px -10px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+    inset 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset -1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.poster__frame:hover,
+.poster__frame:focus-visible {
+  border-color: rgba(255, 240, 214, 0.22);
+  border-top-color: rgba(255, 250, 240, 0.62);
+  border-left-color: rgba(255, 244, 228, 0.42);
+  background-color: rgba(255, 240, 214, 0.05);
+}
+
+/* Kolom UID jadi kaca tipis. */
+.register__field {
+  border-radius: var(--glass-radius-sm);
+  border-color: rgba(255, 240, 214, 0.18);
+  background: linear-gradient(
+    150deg,
+    rgba(255, 246, 230, 0.08),
+    rgba(255, 246, 230, 0.02)
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
+  overflow: hidden;
+}
+
+.register__field:focus-within {
+  border-color: rgba(242, 220, 174, 0.7);
+  box-shadow: 0 0 0 3px rgba(217, 179, 112, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.register__result {
+  border-radius: 16px;
+  border-color: rgba(242, 220, 174, 0.32);
+  background: linear-gradient(
+    150deg,
+    rgba(217, 179, 112, 0.14),
+    rgba(217, 179, 112, 0.04)
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+
+.register__error {
+  border-radius: 12px;
+  background: rgba(217, 130, 91, 0.1);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+}
+
+/* Tombol emas dengan kilau yang menyapu saat disentuh. */
+.btn--gold {
+  background-color: transparent;
+  background-image: linear-gradient(
+      105deg,
+      rgba(255, 255, 255, 0) 36%,
+      rgba(255, 255, 255, 0.5) 50%,
+      rgba(255, 255, 255, 0) 64%
+    ),
+    radial-gradient(
+      120% 150% at 22% 0%,
+      rgba(255, 255, 255, 0.5),
+      transparent 46%
+    ),
+    linear-gradient(135deg, #f8e8bf 0%, #ddb476 44%, #b9863f 100%);
+  background-size: 240% 100%, 100% 100%, 100% 100%;
+  background-position: 140% 0, 0 0, 0 0;
+  background-repeat: no-repeat;
+  box-shadow: 0 16px 36px -14px rgba(217, 179, 112, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 8px rgba(122, 74, 24, 0.35);
+  transition: background-position 0.8s var(--ease),
+    transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.btn--gold:hover {
+  background-position: -60% 0, 0 0, 0 0;
+  box-shadow: 0 20px 42px -14px rgba(217, 179, 112, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -2px 8px rgba(122, 74, 24, 0.35);
+}
+
+.btn--ghost {
+  border-color: var(--glass-edge);
+  background: linear-gradient(
+    150deg,
+    rgba(255, 246, 230, 0.11),
+    rgba(255, 246, 230, 0.025)
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+.btn--ghost:hover {
+  border-color: var(--glass-edge-strong);
+  background: linear-gradient(
+    150deg,
+    rgba(255, 246, 230, 0.16),
+    rgba(255, 246, 230, 0.04)
+  );
+}
+
+.toast {
+  background: linear-gradient(135deg, #f8e8bf, #e3bd83 55%, #c8954f);
+  box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Latar dialog diburamkan lebih dalam, bukan cuma digelapkan. */
+.lightbox::backdrop,
+.profile::backdrop,
+.roster::backdrop {
+  background: rgba(6, 3, 2, 0.72);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+}
+
+/* Kalau perangkat tidak bisa blur, kaca dibuat lebih pekat biar teks tetap kebaca. */
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .letter__card,
+  .detail-card,
+  .register__panel,
+  .register__form,
+  .poster__frame,
+  .profile,
+  .roster,
+  .lightbox,
+  .register__field {
+    background-color: rgba(24, 16, 11, 0.94);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .letter::before,
+  .details::before,
+  .register::before,
+  .posters::before {
+    display: none;
+  }
+
+  .letter__card,
+  .detail-card,
+  .register__panel,
+  .register__form,
+  .poster__frame,
+  .profile,
+  .roster,
+  .lightbox,
+  .register__field,
+  .register__result,
+  .register__error,
+  .btn--ghost {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: rgba(24, 16, 11, 0.96);
+  }
+}
+
+@media (max-width: 720px) {
+  .letter::before,
+  .details::before,
+  .register::before,
+  .posters::before {
+    filter: blur(44px) saturate(135%);
+    opacity: 0.6;
+    animation: none;
+  }
+
+  .letter__card,
+  .detail-card,
+  .register__panel,
+  .register__form,
+  .poster__frame,
+  .profile,
+  .roster,
+  .lightbox {
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    backdrop-filter: blur(16px) saturate(145%);
+  }
+
+  .letter__card,
+  .register__panel {
+    border-radius: 24px;
+  }
+
+  .detail-card,
+  .register__form {
+    border-radius: 18px;
+  }
+
+  .detail-card::before {
+    border-radius: 11px;
+  }
+
+  .register__panel::before {
+    border-radius: 16px;
+  }
+
+  .poster__frame {
+    border-radius: 20px;
+  }
+
+  .profile,
+  .roster {
+    border-radius: 22px;
+  }
+
+  .lightbox {
+    border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter::before,
+  .details::before,
+  .register::before,
+  .posters::before {
+    animation: none;
+  }
+
+  .btn--gold {
+    transition: none;
+  }
+}
