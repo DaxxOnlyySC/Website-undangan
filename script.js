@@ -5,23 +5,22 @@
 
   const INVITE_TEXT = [
     "MARI, BERSUKACITALAH!",
-    "Konser HUT Ke-10 Mini World CREATA",
+    "Konser HUT ke-10 Mini World CREATA",
     "Indonesia — Malaysia",
     "",
-    "You are invited — Anda telah diundang.",
+    "Minggu, 20 Desember 2026",
+    "Kumpul di map 18:30 WIB, konser mulai 19:00 WIB",
+    "Request lagu 21:40 — 22:30 WIB",
+    "Map: Graha Unesa, Surabaya",
+    "Host: Xeonn",
+    "UID host: 320454366",
     "",
-    "Kapan : Minggu, 20 Desember 2026 · 18:30 WIB",
-    "Map   : Graha Unesa, Surabaya",
-    "Host  : Xeonn",
-    "UID   : 320454366",
-    "Band  : Ugast (Vocalist), Khairan (Lead Guitarist), Luki (Rhythm 1),",
-    "        Flaky (Rhythm 2), Dropxx (Bassist), Owens (Drummer)",
+    "Lineup:",
+    "Ugast (Vocalist), Khairan (Lead Guitarist), Luki (Rhythm 1),",
+    "Flaky (Rhythm 2), Dropxx (Bassist), Owens (Drummer), Onana (Keyboardist)",
     "",
-    "Main Concert    : 19:00 — 21:30 WIB",
-    "Request Session : 21:40 — 22:30 WIB",
-    "",
-    "Dengerin musik bareng, rayain 10 tahun Mini World CREATA,",
-    "terus request lagu favorit kalian. Ayo ramaikan!",
+    "Nanti kita nonton bareng, rayain 10 tahun Mini World CREATA,",
+    "terus request lagu favorit kalian. Sampai ketemu di map!",
   ].join("\n");
 
   /* ---------- reveal on scroll ---------- */
@@ -43,6 +42,77 @@
     revealEls.forEach((el) => observer.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("is-in"));
+  }
+
+  /* ---------- kilau kaca yang ngikutin kursor ---------- */
+  const glassSelector = [
+    ".eyebrow",
+    ".hero__meta",
+    ".letter__card",
+    ".detail-card",
+    ".register__panel",
+    ".register__form",
+    ".timeline__item",
+    ".band__member",
+    ".mapsteps",
+    ".poster__frame",
+    ".thanks__group",
+    ".cta__inner",
+    ".profile",
+    ".roster",
+    ".lightbox",
+  ].join(", ");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  if (finePointer.matches && !reduceMotion.matches) {
+    let activeGlass = null;
+    let glassFrame = 0;
+    let pointerEvent = null;
+
+    const paintGlass = () => {
+      glassFrame = 0;
+      if (!pointerEvent) return;
+
+      const target =
+        pointerEvent.target instanceof Element
+          ? pointerEvent.target.closest(glassSelector)
+          : null;
+
+      if (target !== activeGlass) {
+        if (activeGlass) {
+          activeGlass.style.removeProperty("--mx");
+          activeGlass.style.removeProperty("--my");
+        }
+        activeGlass = target;
+      }
+
+      if (!activeGlass) return;
+
+      const rect = activeGlass.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const x = ((pointerEvent.clientX - rect.left) / rect.width) * 100;
+      const y = ((pointerEvent.clientY - rect.top) / rect.height) * 100;
+      activeGlass.style.setProperty("--mx", `${Math.min(100, Math.max(0, x)).toFixed(1)}%`);
+      activeGlass.style.setProperty("--my", `${Math.min(100, Math.max(0, y)).toFixed(1)}%`);
+    };
+
+    document.addEventListener(
+      "pointermove",
+      (event) => {
+        pointerEvent = event;
+        if (!glassFrame) glassFrame = window.requestAnimationFrame(paintGlass);
+      },
+      { passive: true }
+    );
+
+    document.documentElement.addEventListener("pointerleave", () => {
+      if (activeGlass) {
+        activeGlass.style.removeProperty("--mx");
+        activeGlass.style.removeProperty("--my");
+        activeGlass = null;
+      }
+    });
   }
 
   /* ---------- copy invitation ---------- */
