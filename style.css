@@ -3642,6 +3642,15 @@ body.is-locked {
   }
 }
 
+@keyframes lgFieldDrift {
+  0% {
+    transform: translate3d(-1.2%, 0.8%, 0) scale(1.01);
+  }
+  100% {
+    transform: translate3d(1.4%, -1.2%, 0) scale(1.04);
+  }
+}
+
 @keyframes lgTitleFlow {
   from {
     background-position: 0% 50%;
@@ -3651,7 +3660,9 @@ body.is-locked {
   }
 }
 
-/* ---------- 1. Cahaya ambient di belakang tiap seksi ---------- */
+/* ---------- 1. Cahaya ambient di belakang tiap seksi ----------
+   Gradien radial sudah lembut sendiri, jadi engga perlu blur filter
+   besar yang bikin repaint tiap frame. Semuanya diam, cuma dilukis sekali. */
 .letter::before,
 .details::before,
 .register::before,
@@ -3661,36 +3672,36 @@ body.is-locked {
 .mapjournal::before,
 .cta::before,
 .thanks::before {
-  inset: -34% -24%;
+  inset: -24% -16%;
   background:
     radial-gradient(
       42% 46% at 26% 24%,
-      rgba(255, 198, 112, 0.6),
+      rgba(255, 198, 112, 0.58),
       transparent 70%
     ),
     radial-gradient(
       34% 40% at 78% 20%,
-      rgba(255, 104, 72, 0.44),
+      rgba(255, 104, 72, 0.42),
       transparent 72%
     ),
     radial-gradient(
       38% 44% at 68% 82%,
-      rgba(78, 162, 255, 0.4),
+      rgba(78, 162, 255, 0.38),
       transparent 72%
     ),
     radial-gradient(
       34% 38% at 20% 80%,
-      rgba(178, 104, 255, 0.38),
+      rgba(178, 104, 255, 0.36),
       transparent 74%
     ),
     radial-gradient(
       24% 28% at 50% 48%,
-      rgba(255, 150, 190, 0.2),
+      rgba(255, 150, 190, 0.18),
       transparent 72%
     );
-  filter: blur(54px) saturate(185%) brightness(1.1);
-  opacity: 0.92;
-  animation: lgDriftHeavy 22s ease-in-out infinite alternate;
+  filter: none;
+  opacity: 0.84;
+  animation: none;
 }
 
 .letter::after,
@@ -3707,7 +3718,7 @@ body.is-locked {
   z-index: -1;
   top: -32%;
   right: -14%;
-  width: clamp(440px, 64vw, 900px);
+  width: clamp(380px, 54vw, 760px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: conic-gradient(
@@ -3720,40 +3731,45 @@ body.is-locked {
     rgba(255, 128, 110, 0.24) 286deg,
     transparent 336deg
   );
-  filter: blur(46px) saturate(175%);
-  mix-blend-mode: screen;
-  opacity: 0.88;
+  -webkit-mask-image: radial-gradient(
+    closest-side,
+    #000 0%,
+    rgba(0, 0, 0, 0.82) 34%,
+    rgba(0, 0, 0, 0.35) 58%,
+    transparent 76%
+  );
+  mask-image: radial-gradient(
+    closest-side,
+    #000 0%,
+    rgba(0, 0, 0, 0.82) 34%,
+    rgba(0, 0, 0, 0.35) 58%,
+    transparent 76%
+  );
+  opacity: 0.56;
   pointer-events: none;
-  animation: lgSwirl 34s linear infinite;
 }
 
 .details::after {
   top: -36%;
   right: auto;
   left: -18%;
-  animation-duration: 42s;
-  animation-direction: reverse;
 }
 
 .register::after {
   top: auto;
   right: -16%;
   bottom: -42%;
-  animation-duration: 38s;
 }
 
 .schedule::after {
   top: 4%;
   right: auto;
   left: -24%;
-  animation-duration: 46s;
-  animation-direction: reverse;
 }
 
 .band::after {
   top: -34%;
   right: -18%;
-  animation-duration: 40s;
 }
 
 .mapjournal::after {
@@ -3761,43 +3777,50 @@ body.is-locked {
   right: auto;
   bottom: -44%;
   left: -14%;
-  animation-duration: 44s;
 }
 
 .posters::after {
   top: -42%;
   right: auto;
   left: 12%;
-  animation-duration: 48s;
-  animation-direction: reverse;
 }
 
 .cta::after {
   top: -24%;
   right: auto;
   left: 22%;
-  animation-duration: 36s;
 }
 
 .thanks::after {
   top: auto;
   right: 4%;
   bottom: -48%;
-  animation-duration: 40s;
-  animation-direction: reverse;
 }
 
-/* ---------- 2. Gelembung dan orb kaca yang ngambang ---------- */
+/* ---------- 2. Gelembung dan orb kaca yang ngambang ----------
+   Semua orb pakai gradien radial lembut tanpa filter blur dan tanpa
+   backdrop-filter. Cuma dua field (hero & CTA) yang gerak pelan. */
 .liquid-field {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  contain: paint;
 }
 
 .hero > .liquid-field {
   z-index: 2;
+}
+
+@media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+  .hero > .liquid-field {
+    animation: lgFieldDrift 28s ease-in-out infinite alternate;
+  }
+
+  .cta > .liquid-field {
+    animation: lgFieldDrift 34s ease-in-out infinite alternate-reverse;
+  }
 }
 
 .liquid-field span {
@@ -3816,10 +3839,7 @@ body.is-locked {
       rgba(255, 118, 52, 0.28) 58%,
       transparent 76%
     );
-  filter: blur(18px) saturate(170%);
-  opacity: 0.55;
-  mix-blend-mode: screen;
-  animation: lgOrb 21s ease-in-out infinite alternate;
+  opacity: 0.4;
 }
 
 .liquid-field span:nth-child(even) {
@@ -3842,14 +3862,11 @@ body.is-locked {
       transparent 70%
     ),
     rgba(255, 255, 255, 0.025);
-  -webkit-backdrop-filter: blur(2px) saturate(160%);
-  backdrop-filter: blur(2px) saturate(160%);
   box-shadow: inset 0 1px 14px rgba(255, 255, 255, 0.42),
     inset 0 -12px 22px rgba(255, 190, 120, 0.14),
     inset -6px -6px 14px rgba(120, 180, 255, 0.1),
     0 12px 34px -14px rgba(0, 0, 0, 0.55);
-  opacity: 0.7;
-  animation: lgBubble 20s ease-in-out infinite alternate;
+  opacity: 0.58;
 }
 
 .liquid-field span:nth-child(1) {
@@ -3857,7 +3874,6 @@ body.is-locked {
   aspect-ratio: 1;
   top: -7%;
   left: -7%;
-  animation-duration: 22s;
 }
 
 .liquid-field span:nth-child(2) {
@@ -3865,8 +3881,6 @@ body.is-locked {
   aspect-ratio: 1;
   top: 10%;
   right: 7%;
-  animation-duration: 18s;
-  animation-delay: -5s;
 }
 
 .liquid-field span:nth-child(3) {
@@ -3882,8 +3896,6 @@ body.is-locked {
       rgba(208, 70, 132, 0.28) 60%,
       transparent 78%
     );
-  animation-duration: 26s;
-  animation-delay: -9s;
 }
 
 .liquid-field span:nth-child(4) {
@@ -3891,8 +3903,6 @@ body.is-locked {
   aspect-ratio: 1;
   bottom: 16%;
   left: 6%;
-  animation-duration: 15s;
-  animation-delay: -3s;
 }
 
 .liquid-field span:nth-child(5) {
@@ -3908,9 +3918,7 @@ body.is-locked {
       rgba(150, 92, 255, 0.28) 60%,
       transparent 78%
     );
-  opacity: 0.4;
-  animation-duration: 28s;
-  animation-delay: -12s;
+  opacity: 0.32;
 }
 
 .liquid-field span:nth-child(6) {
@@ -3918,8 +3926,6 @@ body.is-locked {
   aspect-ratio: 1;
   top: 64%;
   right: 14%;
-  animation-duration: 19s;
-  animation-delay: -7s;
 }
 
 /* ---------- 3. Kaca tebal buat panel dan kartu utama ---------- */
@@ -3975,8 +3981,8 @@ body.is-locked {
       rgba(255, 140, 165, 0.05) 100%
     ),
     var(--lg-base);
-  -webkit-backdrop-filter: blur(30px) saturate(190%) brightness(1.07);
-  backdrop-filter: blur(30px) saturate(190%) brightness(1.07);
+  -webkit-backdrop-filter: blur(16px) saturate(170%) brightness(1.04);
+  backdrop-filter: blur(16px) saturate(170%) brightness(1.04);
   box-shadow: 0 36px 92px -46px rgba(0, 0, 0, 0.96),
     0 20px 64px -32px rgba(255, 178, 98, 0.22),
     0 8px 36px -16px rgba(96, 164, 255, 0.18),
@@ -3996,6 +4002,16 @@ body.is-locked {
 
 .poster__frame {
   --lg-base: rgba(28, 18, 12, 0.36);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Dialog cuma muncul satu per satu, jadi blur-nya cukup 10px. */
+.profile,
+.roster,
+.lightbox {
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
 }
 
 /* ---------- 4. Kaca buat permukaan yang lebih kecil ---------- */
@@ -4052,9 +4068,7 @@ body.is-locked {
       rgba(124, 190, 255, 0.035) 50%,
       rgba(255, 146, 168, 0.04) 100%
     ),
-    rgba(30, 19, 13, 0.42);
-  -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(1.06);
-  backdrop-filter: blur(24px) saturate(185%) brightness(1.06);
+    rgba(30, 19, 13, 0.46);
   box-shadow: 0 28px 70px -42px rgba(0, 0, 0, 0.94),
     0 14px 48px -28px rgba(255, 178, 98, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.5),
@@ -4070,6 +4084,32 @@ body.is-locked {
 
 .thanks__group + .thanks__group {
   border-left-color: rgba(255, 244, 228, 0.38);
+}
+
+/* Cuma tiga permukaan ringan ini yang masih perlu blur; sisanya
+   udah kelihatan kaca dari gradien, tepi terang, dan bayangan. */
+.eyebrow,
+.hero__meta {
+  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  backdrop-filter: blur(8px) saturate(150%);
+}
+
+.cta__inner {
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+}
+
+.timeline__item,
+.band__member,
+.mapsteps,
+.thanks__group,
+.register__field,
+.register__result,
+.register__error,
+.mapjournal__zoom,
+.btn--ghost {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .timeline__item:hover,
@@ -4222,8 +4262,8 @@ body.is-locked {
     #d8ae62 62%,
     #bd8945 100%
   );
-  background-size: 220% 100%;
-  animation: lgTitleFlow 7s ease-in-out infinite alternate;
+  background-size: 100% 100%;
+  background-position: 50% 50%;
 }
 
 .scroll-cue {
@@ -4238,8 +4278,6 @@ body.is-locked {
       rgba(255, 246, 230, 0.03)
     ),
     rgba(22, 14, 10, 0.35);
-  -webkit-backdrop-filter: blur(16px) saturate(175%);
-  backdrop-filter: blur(16px) saturate(175%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4),
     0 16px 34px -20px rgba(0, 0, 0, 0.9);
   isolation: isolate;
@@ -4266,8 +4304,6 @@ body.is-locked {
       transparent 55%
     ),
     rgba(30, 20, 14, 0.35);
-  -webkit-backdrop-filter: blur(14px) saturate(170%);
-  backdrop-filter: blur(14px) saturate(170%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58),
     inset 0 -8px 14px -8px rgba(0, 0, 0, 0.55),
     0 10px 24px -12px rgba(0, 0, 0, 0.75);
@@ -4282,8 +4318,6 @@ body.is-locked {
       rgba(255, 246, 230, 0.03)
     ),
     rgba(30, 20, 14, 0.35);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32),
     0 6px 14px -10px rgba(0, 0, 0, 0.7);
 }
@@ -4296,8 +4330,6 @@ body.is-locked {
       rgba(255, 255, 255, 0.04)
     ),
     rgba(16, 10, 7, 0.42);
-  -webkit-backdrop-filter: blur(16px) saturate(175%);
-  backdrop-filter: blur(16px) saturate(175%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45),
     0 10px 22px -12px rgba(0, 0, 0, 0.7);
 }
@@ -4314,8 +4346,6 @@ body.is-locked {
       rgba(255, 246, 230, 0.02)
     ),
     rgba(28, 18, 12, 0.35);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   color: rgba(232, 208, 172, 0.78);
 }
@@ -4334,8 +4364,6 @@ body.is-locked {
       transparent 72%
     ),
     linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  backdrop-filter: blur(18px) saturate(170%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
     inset 0 -1px 0 rgba(255, 255, 255, 0.07),
     0 20px 50px -34px rgba(0, 0, 0, 0.9);
@@ -4380,9 +4408,7 @@ body.is-locked {
       rgba(255, 255, 255, 0.05) 84%,
       rgba(255, 255, 255, 0.1) 100%
     ),
-    rgba(22, 14, 10, 0.44);
-  -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
-  backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
+    rgba(22, 14, 10, 0.48);
   box-shadow: 0 30px 74px -40px rgba(0, 0, 0, 0.94),
     0 16px 50px -28px rgba(255, 178, 98, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.52),
@@ -4413,8 +4439,6 @@ body.is-locked {
       rgba(255, 246, 230, 0.02)
     ),
     rgba(255, 255, 255, 0.02);
-  -webkit-backdrop-filter: blur(14px) saturate(165%);
-  backdrop-filter: blur(14px) saturate(165%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 14px 30px -22px rgba(0, 0, 0, 0.8);
   overflow: hidden;
@@ -4454,8 +4478,6 @@ body.is-locked {
       rgba(255, 246, 230, 0.02)
     ),
     rgba(255, 255, 255, 0.02);
-  -webkit-backdrop-filter: blur(14px) saturate(165%);
-  backdrop-filter: blur(14px) saturate(165%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
 }
 
@@ -4471,8 +4493,6 @@ body.is-locked {
     ),
     rgba(30, 20, 14, 0.35);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  -webkit-backdrop-filter: blur(10px) saturate(160%);
-  backdrop-filter: blur(10px) saturate(160%);
 }
 
 .roster__refresh:hover {
@@ -4501,9 +4521,7 @@ body.is-locked {
       rgba(255, 246, 230, 0.08),
       rgba(255, 246, 230, 0.015)
     ),
-    rgba(255, 255, 255, 0.018);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
+    rgba(255, 255, 255, 0.024);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 10px 24px -20px rgba(0, 0, 0, 0.8);
   transition: transform 0.3s var(--ease), border-color 0.3s ease,
@@ -4545,8 +4563,6 @@ body.is-locked {
       rgba(255, 246, 230, 0.03)
     ),
     rgba(30, 20, 14, 0.35);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32),
     0 8px 18px -12px rgba(0, 0, 0, 0.7);
 }
@@ -4558,7 +4574,7 @@ body.is-locked {
     inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
-/* ---------- 7. Rim warna muter ala kristal ---------- */
+/* ---------- 7. Rim warna kristal (diam, nyala pas disentuh) ---------- */
 .letter__card::after,
 .detail-card::after,
 .register__panel::after,
@@ -4588,7 +4604,7 @@ body.is-locked {
   padding: 1.5px;
   border-radius: inherit;
   background: conic-gradient(
-    from var(--lg-angle, 0deg),
+    from 0deg,
     rgba(255, 255, 255, 0.9) 0deg,
     rgba(255, 208, 140, 0.28) 52deg,
     rgba(146, 208, 255, 0.78) 112deg,
@@ -4602,14 +4618,12 @@ body.is-locked {
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  opacity: 0.72;
+  opacity: 0.55;
   pointer-events: none;
   transition: opacity 0.3s ease;
-  animation: lgRimSpin var(--lg-rim-speed, 12s) linear infinite;
-  animation-delay: var(--lg-rim-delay, 0s);
 }
 
-/* ---------- 8. Kilau diagonal yang nyapu permukaan kaca ---------- */
+/* ---------- 8. Kilau diagonal statis di permukaan kaca ---------- */
 .letter__card::before,
 .eyebrow::before,
 .hero__meta::before,
@@ -4641,11 +4655,9 @@ body.is-locked {
   );
   background-size: 280% 100%;
   background-repeat: no-repeat;
-  background-position: 175% 0;
-  mix-blend-mode: screen;
+  background-position: 50% 0;
+  opacity: 0.62;
   pointer-events: none;
-  animation: lgSweep var(--lg-sweep-speed, 10s) ease-in-out infinite;
-  animation-delay: var(--lg-sweep-delay, 0s);
 }
 
 .letter__card {
@@ -4797,7 +4809,7 @@ body.is-locked {
   .mapjournal::after,
   .cta::after,
   .thanks::after,
-  .liquid-field span:nth-child(n),
+  .liquid-field,
   .hero__title em {
     animation: none;
   }
@@ -4985,7 +4997,7 @@ body.is-locked {
   }
 }
 
-/* ---------- 10. Layar kecil: tetap kaca, blur dikit dikurangi ---------- */
+/* ---------- 10. Layar kecil: kaca tetap ada, efek berat dimatikan ---------- */
 @media (max-width: 720px) {
   .letter::before,
   .details::before,
@@ -4996,9 +5008,7 @@ body.is-locked {
   .mapjournal::before,
   .cta::before,
   .thanks::before {
-    filter: blur(44px) saturate(160%);
-    opacity: 0.8;
-    animation: none;
+    opacity: 0.74;
   }
 
   .letter::after,
@@ -5010,8 +5020,7 @@ body.is-locked {
   .mapjournal::after,
   .cta::after,
   .thanks::after {
-    filter: blur(36px) saturate(150%);
-    opacity: 0.62;
+    opacity: 0.42;
   }
 
   .liquid-field span:nth-child(5),
@@ -5020,22 +5029,21 @@ body.is-locked {
   }
 
   .liquid-field span:nth-child(odd) {
-    filter: blur(14px) saturate(150%);
-    opacity: 0.48;
+    opacity: 0.34;
   }
 
   .letter__card,
-  .detail-card,
   .register__panel,
   .register__form,
-  .poster__frame,
   .profile,
   .roster,
   .lightbox {
-    -webkit-backdrop-filter: blur(20px) saturate(175%) brightness(1.05);
-    backdrop-filter: blur(20px) saturate(175%) brightness(1.05);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+    backdrop-filter: blur(10px) saturate(150%);
   }
 
+  .detail-card,
+  .poster__frame,
   .eyebrow,
   .hero__meta,
   .timeline__item,
@@ -5047,8 +5055,8 @@ body.is-locked {
   .register__result,
   .register__count,
   .footer__inner {
-    -webkit-backdrop-filter: blur(16px) saturate(170%) brightness(1.04);
-    backdrop-filter: blur(16px) saturate(170%) brightness(1.04);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .footer__inner {
